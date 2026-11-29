@@ -112,6 +112,17 @@ Singleton {
     property string customPink: "#e387b1"
     property string customCyan: "#56b6c2"
 
+    // App theming (Settings, Appearance): other apps follow the theme you have kept. Each one
+    // is off until you switch it on, because the shell then writes into that app's config.
+    property bool appThemeKitty: false
+    property bool appThemeBtop: false
+    property bool appThemeGtk3: false
+    property bool appThemeHelium: false
+    property bool appThemeZen: false
+    // The colors must stay the same this long (ms) before the apps are recolored, so moving
+    // over wallpapers or editing a custom color does not recolor them on every step
+    property int appThemeDelayMs: 600
+
     // The clipboard island closes this long after a copy (ms), so "Copied" can be seen
     property int clipboardCopyCloseMs: 800
     // Clipboard island: after choosing an item, also paste it into the window you were in

@@ -5,8 +5,8 @@ import "../../../styles"
 import "../../theme"
 import "../../.." as Root
 
-// The Appearance page: wallpaper changes, the switchers, text effects.
-// The theme and wallpaper pickers go at the top later.
+// The Appearance page: the theme, how other apps follow it, wallpaper changes, the
+// switchers, text effects.
 SettingsPage {
     id: page
 
@@ -23,10 +23,12 @@ SettingsPage {
         SettingsState.set("customFg", String(preset.fg))
         SettingsState.set("customAccent", String(preset.accent))
         SettingsState.set("customRed", String(preset.red))
+        SettingsState.set("customOrange", String(preset.orange ?? preset.yellow))
         SettingsState.set("customGreen", String(preset.green))
         SettingsState.set("customYellow", String(preset.yellow))
         SettingsState.set("customBlue", String(preset.blue))
         SettingsState.set("customPurple", String(preset.purple))
+        SettingsState.set("customPink", String(preset.pink ?? preset.purple))
         SettingsState.set("customCyan", String(preset.cyan))
     }
 
@@ -91,10 +93,12 @@ SettingsPage {
                 { key: "customFgMuted", label: "Muted text", note: "Secondary text and icons." },
                 { key: "customAccent", label: "Accent", note: "Highlights and the moon." },
                 { key: "customRed", label: "Red", note: "" },
-                { key: "customGreen", label: "Green", note: "" },
+                { key: "customOrange", label: "Orange", note: "" },
                 { key: "customYellow", label: "Yellow", note: "" },
+                { key: "customGreen", label: "Green", note: "" },
                 { key: "customBlue", label: "Blue", note: "" },
                 { key: "customPurple", label: "Purple", note: "" },
+                { key: "customPink", label: "Pink", note: "" },
                 { key: "customCyan", label: "Cyan", note: "" }
             ]
 
@@ -111,6 +115,88 @@ SettingsPage {
                     value: Root.Config[colorRow.modelData.key]
                     onPicked: value => SettingsState.set(colorRow.modelData.key, value)
                 }
+            }
+        }
+    }
+
+    SettingsCard {
+        title: "App colors"
+
+        SettingsRow {
+            settingId: "appearance-apptheme-kitty"
+            configKey: "appThemeKitty"
+            title: "Kitty"
+            description: "Adds one include line to kitty.conf and recolors every open Kitty window. Switching off removes the line."
+            keywords: "terminal colors theme apps follow"
+
+            MoonToggle {
+                checked: Root.Config.appThemeKitty
+                onToggled: value => SettingsState.set("appThemeKitty", value)
+            }
+        }
+
+        SettingsRow {
+            settingId: "appearance-apptheme-btop"
+            configKey: "appThemeBtop"
+            title: "Btop"
+            description: "Selects the kuumo theme in btop.conf and reloads a running btop. Switching off puts your theme back. Needs btop 1.4 or newer."
+            keywords: "system monitor colors theme apps follow"
+
+            MoonToggle {
+                checked: Root.Config.appThemeBtop
+                onToggled: value => SettingsState.set("appThemeBtop", value)
+            }
+        }
+
+        SettingsRow {
+            settingId: "appearance-apptheme-gtk3"
+            configKey: "appThemeGtk3"
+            title: "Thunar and GTK3 apps"
+            description: "Sets your GTK theme to one made from these colors. Switching off puts your own theme back. Needs the adw-gtk-theme package."
+            keywords: "thunar files gtk colors theme apps follow"
+
+            MoonToggle {
+                checked: Root.Config.appThemeGtk3
+                onToggled: value => SettingsState.set("appThemeGtk3", value)
+            }
+        }
+
+        SettingsRow {
+            settingId: "appearance-apptheme-helium"
+            configKey: "appThemeHelium"
+            title: "Helium"
+            description: "Sets the browser theme color through a policy file. If nothing changes, look at chrome://policy in Helium."
+            keywords: "browser chromium colors theme apps follow"
+
+            MoonToggle {
+                checked: Root.Config.appThemeHelium
+                onToggled: value => SettingsState.set("appThemeHelium", value)
+            }
+        }
+
+        SettingsRow {
+            settingId: "appearance-apptheme-zen"
+            configKey: "appThemeZen"
+            title: "Zen"
+            description: "Needs the Pywalfox program and add-on. Overwrites pywal's colors in ~/.cache/wal, so leave it off if you use pywal."
+            keywords: "browser firefox pywalfox colors theme apps follow"
+
+            MoonToggle {
+                checked: Root.Config.appThemeZen
+                onToggled: value => SettingsState.set("appThemeZen", value)
+            }
+        }
+
+        SettingsRow {
+            settingId: "appearance-apptheme-delay"
+            title: "Wait before recoloring"
+            description: "The colors must stay the same this long before the apps change, so moving over wallpapers does not recolor them at every step."
+            keywords: "apps delay theme follow debounce"
+
+            SettingsSlider {
+                settingKey: "appThemeDelayMs"
+                iconName: "timer"
+                from: 100; to: 3000; stepSize: 100; unit: "ms"
             }
         }
     }
@@ -212,7 +298,7 @@ SettingsPage {
             }
         }
     }
-    
+
     SettingsCard {
         title: "Adding wallpapers"
 

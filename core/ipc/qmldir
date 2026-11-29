@@ -1,3 +1,4 @@
 IslandIpc IslandIpc.qml
 OsdIpc OsdIpc.qml
 SettingsIpc SettingsIpc.qml
+AppThemeIpc AppThemeIpc.qml
