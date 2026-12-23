@@ -83,7 +83,7 @@ SettingsPage {
                     { value: "one", label: "One color" },
                     { value: "two", label: "Two colors" }
                 ]
-                value: Root.Config.appThemeVscodeStyle
+                value: Root.Config.appThemeVscode
                 onPicked: value => SettingsState.set("appThemeVscodeStyle", value)
             }
         }

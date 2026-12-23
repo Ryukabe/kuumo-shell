@@ -28,6 +28,8 @@ Item {
     width: layout.w - 2 * layout.padX
     height: layout.h - layout.pageTop - layout.contentBottom
     opacity: reveal
+    scale: Motion.contentScale + (1 - Motion.contentScale) * reveal
+    transform: Translate { y: Motion.contentOffset * (1 - root.reveal) }
     visible: reveal > 0
     // Only takes input once it is mostly visible
     enabled: reveal > 0.5

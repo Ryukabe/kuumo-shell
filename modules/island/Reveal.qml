@@ -25,7 +25,8 @@ QtObject {
     readonly property real growth: root.clamp01((root.current - root.startSize) / (root.endSize - root.startSize))
 
     // The content appears over the later part of the growth
-    readonly property real revealed: root.clamp01((root.growth - Motion.revealStart) / (Motion.revealEnd - Motion.revealStart))
+    readonly property real rawReveal: root.clamp01((root.growth - Motion.revealStart) / (Motion.revealEnd - Motion.revealStart))
+    readonly property real revealed: Motion.smoothstep(root.rawReveal)
 
     // 1 while the mode is on. Appearing is instant (the growth does the pacing); leaving
     // takes Motion.fadeOut.

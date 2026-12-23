@@ -28,6 +28,8 @@ Item {
     width: layout.mediaW
     height: rowH + layout.dividerGap + layout.dividerH
     opacity: reveal * activeLevel
+    scale: Motion.contentScale + (1 - Motion.contentScale) * reveal
+    transform: Translate { y: Motion.contentOffset * (1 - root.reveal) }
     enabled: IslandState.extended
 
     // ── Scroll to skip tracks ──

@@ -20,7 +20,9 @@ Singleton {
 
     // Springs
     // Damping runs from 1.0 (no bounce) down to 0.6 (a lot); the original 0.8 is a bounce of 0.5
-    readonly property var morph: root.spring(0.46, 1.0 - 0.4 * root.bounce)
+    // Keep the island's overshoot restrained: even at maximum user bounce,
+    // damping stays high enough to avoid repeated visible oscillations.
+    readonly property var morph: root.spring(0.46, 1.0 - 0.12 * root.bounce)
     readonly property var digit: root.spring(0.5, 0.8)
 
     // The clock's own path: no overshoot, so it isn't dragged by the island edge's bounce
@@ -35,9 +37,26 @@ Singleton {
     readonly property int hoverFade: root.ms(150)
 
     // Extended content appears once the pill has covered this much of its width
-    // travel (0..1), and is fully visible at the end value
+    // travel (0..1), and is fully visible at the end value.
     readonly property real revealStart: 0.5
     readonly property real revealEnd: 0.85
+
+    // Shared entrance choreography for content revealed by the island morph.
+    // The container remains spring-driven; its contents settle with a restrained
+    // upward drift and a tiny scale change rather than competing with the spring.
+    readonly property real contentOffset: 7
+    readonly property real contentScale: 0.985
+    readonly property real pageScale: 0.99
+    readonly property int contentFadeIn: root.ms(250)
+    readonly property int contentFadeOut: root.ms(135)
+    readonly property int pageTransition: root.ms(230)
+
+    // Smoothstep keeps the reveal gentle at both ends while preserving the
+    // island's spring progress as the source of truth.
+    function smoothstep(value) {
+        const t = Math.max(0, Math.min(1, value))
+        return t * t * (3 - 2 * t)
+    }
 
     // Volume / brightness OSD: how long it stays after the last change
     readonly property int osdHoldMs: 1500

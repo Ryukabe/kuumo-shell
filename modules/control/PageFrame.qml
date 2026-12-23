@@ -15,10 +15,14 @@ Item {
     // 0 (hidden) .. 1 (shown), eased
     property real fade: shown ? 1 : 0
     Behavior on fade {
-        NumberAnimation { duration: Motion.fadeIn; easing.type: Easing.OutCubic }
+        NumberAnimation {
+            duration: root.shown ? Motion.pageTransition : Motion.contentFadeOut
+            easing.type: root.shown ? Easing.OutCubic : Easing.InCubic
+        }
     }
 
     opacity: fade
+    scale: Motion.pageScale + (1 - Motion.pageScale) * fade
     x: direction * layout.pageSlide * (1 - fade)
     visible: opacity > 0
     enabled: shown

@@ -154,19 +154,42 @@ Item {
     readonly property real rightColH: media.height + layouts.extended.dotsGap + dots.height
     readonly property real rightColY: Math.round((layouts.extended.h - rightColH) / 2)
 
-    // One spring preset for everything that morphs, so the island and the clock
-    // start and finish together
+    // The island shell and clock move on coordinated timelines but use separate
+    // motion profiles: the shell may overshoot slightly, while the clock follows
+    // a critically damped path and never inherits the shell's bounce.
     component Follow: Spring {
         response: Motion.morph.response
         dampingFraction: Motion.morph.damping
         animated: !ShellState.motionReduced
     }
 
+    // Only the outer island geometry uses the bouncy morph preset.
     Follow { id: sw; target: root.cur.w }
     Follow { id: sh; target: root.cur.h }
-    Follow { id: sx; target: root.clockX }
-    Follow { id: sy; target: root.clockY }
-    Follow { id: ss; target: root.cur.clockSize }
+
+    // The clock uses the same response time as the island morph, so its independent
+    // path arrives in step with the shell. Its damping stays at 1.0, preventing bounce.
+    Spring {
+        id: sx
+        target: root.clockX
+        response: Motion.morph.response
+        dampingFraction: Motion.content.damping
+        animated: !ShellState.motionReduced
+    }
+    Spring {
+        id: sy
+        target: root.clockY
+        response: Motion.morph.response
+        dampingFraction: Motion.content.damping
+        animated: !ShellState.motionReduced
+    }
+    Spring {
+        id: ss
+        target: root.cur.clockSize
+        response: Motion.morph.response
+        dampingFraction: Motion.content.damping
+        animated: !ShellState.motionReduced
+    }
 
     // Start at rest, not mid-spring, once all targets are known
     Component.onCompleted: {

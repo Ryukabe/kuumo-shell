@@ -17,6 +17,8 @@ Item {
     width: layout.w - 2 * layout.padX
     height: layout.iconSize
     opacity: reveal
+    scale: Motion.contentScale + (1 - Motion.contentScale) * reveal
+    transform: Translate { y: Motion.contentOffset * (1 - root.reveal) }
     enabled: false
 
     // The bar's light: fades out while the volume is muted

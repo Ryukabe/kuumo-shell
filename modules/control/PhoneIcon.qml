@@ -3,6 +3,7 @@ import QtQuick.Shapes
 import "../.." as Root
 import "../../styles"
 import "../../state"
+import "../phone"
 
 // A phone with a battery ring just inside the edge of the circle around it (the moon of the
 // control center button, or the card of the KDE Connect page). Give it the size of that

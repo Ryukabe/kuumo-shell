@@ -18,6 +18,8 @@ Item {
     width: layout.w - 2 * layout.padX
     height: Math.max(layout.iconSize, textColumn.implicitHeight)
     opacity: reveal
+    scale: Motion.contentScale + (1 - Motion.contentScale) * reveal
+    transform: Translate { y: Motion.contentOffset * (1 - root.reveal) }
     enabled: reveal > 0.5
 
     // ── App icon, or a bell when the app sent none ──

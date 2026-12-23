@@ -16,19 +16,31 @@ Item {
     height: root.shown ? column.implicitHeight : 0
     clip: true
     opacity: root.shown ? 1 : 0
+    property real revealOffset: root.shown ? 0 : Motion.contentOffset
+    transform: Translate { y: root.revealOffset }
     enabled: root.shown
     // Stay visible during the closing animation until height reaches 0
     visible: root.shown || root.height > 0.5
 
     Behavior on height {
         NumberAnimation {
-            duration: Motion.fadeIn
-            easing.type: Easing.OutCubic
+            duration: root.shown ? Motion.contentFadeIn : Motion.contentFadeOut
+            easing.type: root.shown ? Easing.OutCubic : Easing.InCubic
         }
     }
 
     Behavior on opacity {
-        NumberAnimation { duration: Motion.fadeIn }
+        NumberAnimation {
+            duration: root.shown ? Motion.contentFadeIn : Motion.contentFadeOut
+            easing.type: root.shown ? Easing.OutCubic : Easing.InCubic
+        }
+    }
+
+    Behavior on revealOffset {
+        NumberAnimation {
+            duration: root.shown ? Motion.contentFadeIn : Motion.contentFadeOut
+            easing.type: root.shown ? Easing.OutCubic : Easing.InCubic
+        }
     }
 
     Column {

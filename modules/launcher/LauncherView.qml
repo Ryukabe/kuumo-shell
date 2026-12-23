@@ -21,6 +21,8 @@ Item {
     property real reveal: 0
 
     opacity: reveal
+    scale: Motion.contentScale + (1 - Motion.contentScale) * reveal
+    transform: Translate { y: Motion.contentOffset * (1 - root.reveal) }
     visible: reveal > 0
 
     // Where the list or grid starts, and how many rows of emoji the grid shows right now

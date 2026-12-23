@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import "../../styles"
 
 // The content of the power menu: one row of round buttons, one slot each, label
 // underneath. Island.qml places it and drives `reveal`.
@@ -13,6 +14,8 @@ Item {
     required property real reveal
 
     opacity: reveal
+    scale: Motion.contentScale + (1 - Motion.contentScale) * reveal
+    transform: Translate { y: Motion.contentOffset * (1 - root.reveal) }
     visible: reveal > 0
     // Only takes input once it is mostly visible
     enabled: reveal > 0.5
