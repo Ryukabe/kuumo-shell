@@ -84,7 +84,8 @@ Singleton {
     Gtk3 { id: gtk3 }
     Helium { id: helium }
     Zen { id: zen }
-    readonly property var adapters: [kitty, btop, gtk3, helium, zen]
+    Vscode { id: vscode }
+    readonly property var adapters: [kitty, btop, gtk3, helium, zen, vscode]
 
     // ── When to apply ──
     // While a switcher is open the colors change with every card you move over

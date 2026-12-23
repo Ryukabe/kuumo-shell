@@ -1,5 +1,4 @@
 import QtQuick
-import "../../components"
 import "../../styles"
 
 // The search field at the top of the sidebar. Up and Down move through the results, Enter
@@ -28,6 +27,13 @@ FocusScope {
         color: Theme.elevatedBg
     }
 
+    // A click anywhere on the box activates the field, also on the icon
+    MouseArea {
+        anchors.fill: parent
+        cursorShape: Qt.IBeamCursor
+        onClicked: input.forceActiveFocus()
+    }
+
     Text {
         id: searchIcon
         x: SettingsLayout.itemPad
@@ -36,7 +42,8 @@ FocusScope {
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
         text: "search"
-        color: Theme.fgMuted
+        color: input.activeFocus ? Theme.fg : Theme.fgMuted
+        Behavior on color { ColorAnimation { duration: Motion.hoverFade } }
         font.family: Theme.fontIcon
         font.pixelSize: Theme.fontSizeLg
     }
@@ -55,13 +62,6 @@ FocusScope {
         clip: true
         selectByMouse: true
 
-        // While the field is empty the hint's own caret shows instead of this one
-        cursorDelegate: Rectangle {
-            width: Theme.caretWidth
-            color: Theme.fg
-            opacity: input.text === "" ? 0 : 1
-        }
-
         Keys.onUpPressed: root.moveUp()
         Keys.onDownPressed: root.moveDown()
         Keys.onReturnPressed: root.accepted()
@@ -72,13 +72,11 @@ FocusScope {
         }
     }
 
-    // Hint shown while the field is empty: it types itself out when the window opens
-    BackspaceText {
+    // Hint, only while the field is inactive and empty
+    Text {
         x: input.x
-        y: input.y + (input.height - height) / 2
-        height: implicitHeight
-        visible: input.text === ""
-        playing: SettingsNav.open
+        anchors.verticalCenter: parent.verticalCenter
+        visible: !input.activeFocus && input.text === ""
         text: "Search settings"
         color: Theme.fgMuted
         font.family: Theme.fontText

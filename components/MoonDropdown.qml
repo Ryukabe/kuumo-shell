@@ -21,7 +21,7 @@ Item {
     property int optionHeight: 34
     property int gap: 4
     property int padX: 12
-    property int borderWidth: 1
+    property int borderWidth: 0
     property real disabledOpacity: 0.4
 
     signal picked(var value)

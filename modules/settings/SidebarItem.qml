@@ -5,10 +5,10 @@ import "../../styles"
 Item {
     id: root
 
-    // One entry of SettingsNav.pages: { id, title, icon, file }
+    // One entry of SettingsRegistry.pages
     required property var entry
 
-    readonly property bool current: SettingsNav.page === root.entry.id
+    readonly property bool current: SettingsNav.sidebarPage === root.entry.id
 
     signal clicked()
 

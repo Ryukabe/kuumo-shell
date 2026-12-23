@@ -71,16 +71,18 @@ Singleton {
     readonly property real scrimOpacity: 0.55
 
     // ── Glow (moonlight) ──
+    // Master switch for every glow (Settings, Appearance)
+    readonly property bool glow: Root.Config.glow
     readonly property real glowRest: 0.55        // divider glow strength at rest
     readonly property real glowBreathe: 0.25     // extra strength at the top of a breath
     readonly property real glowSurge: 0.45       // extra strength at the peak of a surge
     readonly property real glowShoulder: 0.3     // strength on the shoulders of the core line
     readonly property real glowShoulderAt: 0.22  // where the shoulders sit along it (0..0.5)
-    readonly property real glowPeak: 0.6         // mist strength at its brightest point
+    readonly property real glowPeak: root.glow ? 0.6 : 0         // mist strength at its brightest point
     readonly property real glowFalloffAt: 0.5    // how far out the mist has dropped to glowFalloff (0..1)
     readonly property real glowFalloff: 0.35     // share of glowPeak left at that point
-    readonly property real haloOpacity: 0.3      // strength of the halo around the island
-    readonly property real haloOsdBoost: 0.35    // extra halo strength at full level during an OSD
+    readonly property real haloOpacity: root.glow ? 0.3 : 0      // strength of the halo around the island
+    readonly property real haloOsdBoost: root.glow ? 0.35 : 0    // extra halo strength at full level during an OSD
 
     // ── Fonts ──
     // Installed by install.sh: inter-font, ttf-jetbrains-mono-nerd

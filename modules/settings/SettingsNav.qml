@@ -10,45 +10,39 @@ Singleton {
     property bool open: false
     property string page: "home"
 
-    // The id of a setting to point out after search opened its page; a row whose id matches
-    // can highlight itself. Empty when nothing is pointed out.
+    // The id of a setting to point out after search opened its page
     property string highlight: ""
 
-    // The folder next to this file that holds the page components
-    readonly property string pagesDir: "pages/"
+    // True after back(): the page returned to restores its scroll position
+    property bool returning: false
 
-    // id: used in code and over IPC. file: the page component inside pagesDir.
-    // keywords: other words that should find the page in the search.
-    readonly property var pages: [
-        { id: "home", title: "Home", icon: "home", file: "HomeSettings.qml",
-          keywords: "welcome overview start" },
-        { id: "appearance", title: "Appearance", icon: "palette", file: "AppearanceSettings.qml",
-          keywords: "theme wallpaper colors color dark moon blur" },
-        { id: "animations", title: "Animations", icon: "animation", file: "AnimationSettings.qml",
-          keywords: "motion speed bounce spring fade slow fast smooth" },  
-        { id: "island", title: "Island", icon: "web_asset", file: "IslandSettings.qml",
-          keywords: "halo glow moonlight pill clock extended animation" },
-        { id: "control-center", title: "Control Center", icon: "tune", file: "ControlCenterSettings.qml",
-          keywords: "wifi night light volume brightness tiles sliders focus phone" },
-        { id: "launcher", title: "Launcher", icon: "search", file: "LauncherSettings.qml",
-          keywords: "apps search calculator converter emoji commands" },
-        { id: "clipboard", title: "Clipboard", icon: "content_paste", file: "ClipboardSettings.qml",
-          keywords: "history copy paste pins images" },
-        { id: "notifications", title: "Notifications", icon: "notifications", file: "NotificationsSettings.qml",
-          keywords: "toast popups focus sound dismiss" },
-        { id: "display", title: "Display", icon: "brightness_6", file: "DisplaySettings.qml",
-          keywords: "night light screen warm temperature gamma brightness" },
-        { id: "about", title: "About", icon: "info", file: "AboutSettings.qml",
-          keywords: "version credits license help info" }
-    ]
+    // Scroll position by page id, kept while the shell runs
+    property var scrollMemory: ({})
+
+    readonly property string pagesDir: "pages/"
+    readonly property var pages: SettingsRegistry.pages
 
     readonly property var current: root.pages.find(p => p.id === root.page) ?? root.pages[0]
+    // The page above the current one, or null
+    readonly property var parentPage: root.pages.find(p => p.id === root.current.parent) ?? null
+    readonly property bool canGoBack: root.parentPage !== null
+    // The sidebar entry to light up
+    readonly property string sidebarPage: root.parentPage ? root.parentPage.id : root.current.id
 
     // Switch page (an unknown id is ignored)
     function goTo(id) {
         if (!root.pages.some(p => p.id === id)) return
-        root.page = id
+        root.returning = false
         root.highlight = ""
+        root.page = id
+    }
+
+    function back() {
+        if (!root.parentPage) return
+        const up = root.parentPage.id
+        root.highlight = ""
+        root.returning = true
+        root.page = up
     }
 
     // Open the page of a search result, and point out the setting if the result is one

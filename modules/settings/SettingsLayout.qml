@@ -21,8 +21,18 @@ Singleton {
     readonly property int maxResults: 8
     readonly property int borderW: 1
     readonly property int pagePad: 32
-    readonly property int titleSize: 22
     readonly property int sectionGap: 16
+    // Sidebar groups: the space between them and the height of their label
+    readonly property int groupGap: 12
+    readonly property int groupLabelH: 24
+    // The header card above a page
+    readonly property int headerTop: 16
+    readonly property int headerH: 64
+    readonly property int headerPad: 12
+    readonly property int badgeSize: 40
+    // Restoring a scroll position: how often to try, and how many times
+    readonly property int restoreMs: 40
+    readonly property int restoreTries: 10
     // A settings row: its smallest height and the space around its text
     readonly property int rowH: 56
     readonly property int rowPadX: 16

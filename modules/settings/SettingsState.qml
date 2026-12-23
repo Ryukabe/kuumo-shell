@@ -27,8 +27,9 @@ Singleton {
         "customFgMuted", "customFg", "customAccent",
         "customRed", "customOrange", "customGreen", "customYellow", "customBlue",
         "customPurple", "customPink", "customCyan",
-        "appThemeKitty", "appThemeBtop", "appThemeGtk3", "appThemeHelium", "appThemeZen",
+        "appThemeKitty", "appThemeBtop", "appThemeGtk3", "appThemeHelium", "appThemeZen", "appThemeVscode",
         "appThemeDelayMs",
+        "glow",
         "wallpaperTransitionFps", "switcherPreviewDelayMs",
         "animationSpeed", "islandBounce", "reduceMotion", "clockRoll", "osdBounce", "switcherBounce", "scrollStep", "scrollBounce",
         "launcherCalculator", "launcherSuggestions", "launcherMaxRows", "launcherBackspaceLeavesCommands",
@@ -78,6 +79,12 @@ Singleton {
         else next[key] = value
         root.saved = next
         root.save()
+
+        // "Always shown" can never be more than "Most shown": moving one pushes the other
+        if (key === "workspacesAlwaysShown" && value > Root.Config.workspacesMax)
+            root.set("workspacesMax", value)
+        else if (key === "workspacesMax" && value < Root.Config.workspacesAlwaysShown)
+            root.set("workspacesAlwaysShown", value)
     }
 
     // Whether a setting differs from its default

@@ -32,17 +32,13 @@ Item {
         id: panel
         y: heading.visible ? heading.height + SettingsLayout.cardTitleGap : 0
         width: parent.width
-        height: column.height + 2 * SettingsLayout.borderW
+        height: column.height
         radius: Theme.radiusSmall
         color: Theme.subBg
-        border.width: SettingsLayout.borderW
-        border.color: Theme.border
 
         Column {
             id: column
-            x: SettingsLayout.borderW
-            y: SettingsLayout.borderW
-            width: parent.width - 2 * SettingsLayout.borderW
+            width: parent.width
         }
     }
 }

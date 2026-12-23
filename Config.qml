@@ -94,6 +94,8 @@ Singleton {
     // dragging past it by accident does nothing. 0 opens at once.
     property int wallpaperDropOpenMs: 500
 
+    property bool glow: true
+
     // The custom theme (Settings, Appearance): your own colors as #rrggbb. They start as Kuumo Dark.
     property bool customDarkMode: true
     property string customBg: "#0a0a0a"
@@ -119,6 +121,7 @@ Singleton {
     property bool appThemeGtk3: false
     property bool appThemeHelium: false
     property bool appThemeZen: false
+    property bool appThemeVscode: false
     // The colors must stay the same this long (ms) before the apps are recolored, so moving
     // over wallpapers or editing a custom color does not recolor them on every step
     property int appThemeDelayMs: 600

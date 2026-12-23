@@ -29,7 +29,7 @@ Item {
         anchors.fill: parent
         radius: Theme.radiusSmall
         color: Theme.elevatedBg
-        border.width: root.borderWidth
+        border.width: root.valid ? 0 : root.borderWidth
         border.color: !root.valid ? Theme.red : input.activeFocus ? Theme.fgMuted : Theme.border
         Behavior on border.color { ColorAnimation { duration: Motion.hoverFade } }
     }

@@ -15,7 +15,8 @@ IpcHandler {
         btop: "appThemeBtop",
         gtk3: "appThemeGtk3",
         helium: "appThemeHelium",
-        zen: "appThemeZen"
+        zen: "appThemeZen",
+        vscode: "appThemeVscode"
     })
 
     // Recolor every enabled app now, without waiting for a theme change

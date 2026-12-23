@@ -2,7 +2,7 @@ import ".."
 import "../../../components"
 import "../../.." as Root
 
-// The Island page: the glow, how hovering opens the island, the keyboard, workspaces, music.
+// The Island page.
 SettingsPage {
     SettingsCard {
         title: "Glow"
@@ -63,83 +63,9 @@ SettingsPage {
     }
 
     SettingsCard {
-        title: "Workspaces"
+        title: "More"
 
-        SettingsRow {
-            settingId: "island-workspaces-always"
-            inLauncher: false
-            title: "Always shown"
-            description: "This many workspace dots always show."
-
-            SettingsSlider {
-                settingKey: "workspacesAlwaysShown"
-                iconName: "grid_view"
-                from: 1; to: Root.Config.workspacesMax; stepSize: 1
-            }
-        }
-
-        SettingsRow {
-            settingId: "island-workspaces-max"
-            title: "Most shown"
-            description: "Later workspaces, up to this number, only show while they hold a window or are focused."
-
-            SettingsSlider {
-                settingKey: "workspacesMax"
-                iconName: "grid_view"
-                from: Root.Config.workspacesAlwaysShown; to: 10; stepSize: 1
-            }
-        }
-    }
-
-    SettingsCard {
-        title: "Music player"
-
-        SettingsRow {
-            settingId: "island-media-scroll"
-            configKey: "mediaScrollUpIsNext"
-            title: "Scroll up skips to the next track"
-            description: "Off means scrolling down is the next track."
-
-            MoonToggle {
-                checked: Root.Config.mediaScrollUpIsNext
-                onToggled: value => SettingsState.set("mediaScrollUpIsNext", value)
-            }
-        }
-
-        SettingsRow {
-            settingId: "island-media-breathe"
-            configKey: "mediaDividerBreathes"
-            title: "Breathing divider"
-            description: "The glow on the divider slowly breathes."
-
-            MoonToggle {
-                checked: Root.Config.mediaDividerBreathes
-                onToggled: value => SettingsState.set("mediaDividerBreathes", value)
-            }
-        }
-
-        SettingsRow {
-            settingId: "island-media-surge"
-            configKey: "mediaDividerSurges"
-            title: "Divider surge on track change"
-            description: "The divider glow surges when the track changes."
-
-            MoonToggle {
-                checked: Root.Config.mediaDividerSurges
-                onToggled: value => SettingsState.set("mediaDividerSurges", value)
-            }
-        }
-
-        SettingsRow {
-            settingId: "island-media-track-animation"
-            configKey: "mediaTrackAnimation"
-            title: "Track change animation"
-            description: "The title and artist slide and the album art dips when the track changes."
-
-            MoonToggle {
-                checked: Root.Config.mediaTrackAnimation
-                onToggled: value => SettingsState.set("mediaTrackAnimation", value)
-            }
-        }
+        SettingsLink { page: "island-workspaces" }
+        SettingsLink { page: "island-music" }
     }
 }

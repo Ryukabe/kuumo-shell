@@ -257,6 +257,7 @@ Item {
         x: row.trackX
         width: row.trackW
         height: row.height
+        preventStealing: true
         cursorShape: Qt.PointingHandCursor
 
         // Turns the pointer position into a level and reports it

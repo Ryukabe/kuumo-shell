@@ -2,13 +2,11 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Quickshell
-import QtQuick.Controls.Basic as Controls
 import "../../styles"
 import "../../components"
 
-// The Settings window: a normal floating window with the sidebar on the left and the open
-// page on the right. Esc closes it, Ctrl+F searches. SettingsNav says whether it is open
-// and which page. The outside triggers (qs ipc call settings ...) are in core/ipc/.
+// The Settings window: a floating window with the grouped sidebar on the left and the open
+// page on the right. Esc goes back, then closes. Ctrl+F searches.
 FloatingWindow {
     id: root
 
@@ -20,9 +18,9 @@ FloatingWindow {
     implicitHeight: SettingsLayout.windowH
     minimumSize: Qt.size(SettingsLayout.minW, SettingsLayout.minH)
 
-    // The first time the window opens, collect every setting row for the search.
-    // Closed from outside (by the compositor): keep SettingsNav in step.
     onVisibleChanged: {
+        // Never keep the search field active from last time
+        keyRoot.forceActiveFocus()
         if (visible) SettingsIndex.scan()
         else SettingsNav.open = false
     }
@@ -31,15 +29,28 @@ FloatingWindow {
     Component.onCompleted: SettingsState.start()
 
     Item {
+        id: keyRoot
         anchors.fill: parent
         focus: true
 
-        Keys.onEscapePressed: SettingsNav.hide()
         Keys.onPressed: event => {
             if ((event.modifiers & Qt.ControlModifier) && event.key === Qt.Key_F) {
                 search.focusField()
                 event.accepted = true
+            } else if ((event.modifiers & Qt.AltModifier) && event.key === Qt.Key_Left) {
+                SettingsNav.back()
+                event.accepted = true
+            } else if (event.key === Qt.Key_Escape) {
+                if (SettingsNav.canGoBack) SettingsNav.back()
+                else SettingsNav.hide()
+                event.accepted = true
             }
+        }
+
+        // The mouse's back button
+        TapHandler {
+            acceptedButtons: Qt.BackButton
+            onTapped: SettingsNav.back()
         }
 
         // ── The sidebar ──
@@ -49,7 +60,7 @@ FloatingWindow {
             anchors.top: parent.top
             anchors.bottom: parent.bottom
             width: SettingsLayout.sidebarW
-            color: Theme.subBg
+            color: Theme.bg
 
             Text {
                 id: sidebarTitle
@@ -78,7 +89,7 @@ FloatingWindow {
                 onAccepted: results.openCurrent()
             }
 
-            // The pages, while nothing is typed. Scrolls when the window is too short for them all.
+            // The pages by group, while nothing is typed
             MoonFlickable {
                 id: pagesFlick
                 anchors.top: search.bottom
@@ -89,21 +100,46 @@ FloatingWindow {
                 anchors.leftMargin: SettingsLayout.sidebarPad
                 anchors.right: parent.right
                 visible: search.text === ""
-                contentHeight: pagesColumn.height
+                contentHeight: groupsColumn.height
 
                 Column {
-                    id: pagesColumn
+                    id: groupsColumn
                     // Leaves the right gutter free for the scrollbar
                     width: pagesFlick.width - SettingsLayout.sidebarPad
-                    spacing: SettingsLayout.itemGap
+                    spacing: SettingsLayout.groupGap
 
                     Repeater {
-                        model: SettingsNav.pages
+                        model: SettingsRegistry.groups
 
-                        delegate: SidebarItem {
+                        delegate: Column {
+                            id: group
                             required property var modelData
-                            entry: modelData
-                            onClicked: SettingsNav.goTo(entry.id)
+
+                            width: groupsColumn.width
+                            spacing: SettingsLayout.itemGap
+
+                            Text {
+                                visible: group.modelData.title !== ""
+                                x: SettingsLayout.itemPad
+                                height: SettingsLayout.groupLabelH
+                                verticalAlignment: Text.AlignVCenter
+                                text: group.modelData.title
+                                color: Theme.fgMuted
+                                font.family: Theme.fontText
+                                font.pixelSize: Theme.fontSizeXs
+                                font.weight: Font.Medium
+                            }
+
+                            Repeater {
+                                model: SettingsRegistry.pages.filter(
+                                    p => p.group === group.modelData.id && !p.parent)
+
+                                delegate: SidebarItem {
+                                    required property var modelData
+                                    entry: modelData
+                                    onClicked: SettingsNav.goTo(entry.id)
+                                }
+                            }
                         }
                     }
                 }
@@ -127,22 +163,22 @@ FloatingWindow {
             }
         }
 
-        // The line between the sidebar and the page
-        Rectangle {
-            id: divider
-            anchors.left: sidebar.right
-            anchors.top: parent.top
-            anchors.bottom: parent.bottom
-            width: SettingsLayout.borderW
-            color: Theme.border
-        }
-
         // ── The open page ──
-        Loader {
-            id: pageLoader
-            anchors.left: divider.right
+        SettingsHeader {
+            id: header
+            anchors.left: sidebar.right
             anchors.right: parent.right
             anchors.top: parent.top
+            anchors.leftMargin: SettingsLayout.pagePad
+            anchors.rightMargin: SettingsLayout.pagePad
+            anchors.topMargin: SettingsLayout.headerTop
+        }
+
+        Loader {
+            id: pageLoader
+            anchors.left: sidebar.right
+            anchors.right: parent.right
+            anchors.top: header.bottom
             anchors.bottom: parent.bottom
             source: SettingsNav.pagesDir + SettingsNav.current.file
             onLoaded: fade.restart()
@@ -156,6 +192,22 @@ FloatingWindow {
             to: 1
             duration: Motion.hoverFade
             easing.type: Easing.OutCubic
+        }
+
+        // Lies over everything and only watches presses, so clicks still reach what is
+        // underneath. A press outside the search box deactivates it.
+        Item {
+            id: pressWatcher
+            anchors.fill: parent
+            z: 100
+
+            PointHandler {
+                onActiveChanged: {
+                    if (!active) return
+                    const p = search.mapFromItem(pressWatcher, point.position.x, point.position.y)
+                    if (!search.contains(p)) keyRoot.forceActiveFocus()
+                }
+            }
         }
     }
 }

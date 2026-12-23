@@ -1,10 +1,12 @@
 singleton SettingsLayout SettingsLayout.qml
+singleton SettingsRegistry SettingsRegistry.qml
 singleton SettingsNav SettingsNav.qml
 singleton SettingsIndex SettingsIndex.qml
 singleton SettingsState SettingsState.qml
 
 SettingsWindow SettingsWindow.qml
 SettingsPage SettingsPage.qml
+SettingsHeader SettingsHeader.qml
 SidebarItem SidebarItem.qml
 
 SearchField SearchField.qml
@@ -17,3 +19,4 @@ SettingsSlider SettingsSlider.qml
 SettingsReveal SettingsReveal.qml
 SettingsDropdown SettingsDropdown.qml
 SettingsTrackSlider SettingsTrackSlider.qml
+SettingsLink SettingsLink.qml
