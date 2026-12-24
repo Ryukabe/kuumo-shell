@@ -1,1 +1,2 @@
+singleton HyprDecorationService HyprDecorationService.qml
 singleton HyprAnimationService HyprAnimationService.qml

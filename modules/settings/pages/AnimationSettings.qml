@@ -246,22 +246,21 @@ SettingsPage {
 
         SettingsRow {
             settingId: "animations-hyprland"
-            configKey: "hyprAnimation"
             title: "Window animations"
-            description: HyprAnimationService.missingHook
-                ? "Not connected yet: add the kuumo line to your Hyprland config (README, Window animations)."
-                : "How windows and workspaces move. Reloads Hyprland."
+            description: HyprAnimationService.presets.length === 0
+                ? "No presets found in ~/.config/hypr/modules/animations."
+                : "Your presets from modules/animations. Picking one reloads Hyprland."
             keywords: "hyprland workspace popin slide apple"
             stacked: true
 
             PresetCards {
                 columns: 3
                 options: HyprAnimationService.presets
-                value: Root.Config.hyprAnimation
-                onPicked: value => SettingsState.set("hyprAnimation", value)
+                value: HyprAnimationService.current
+                onPicked: value => HyprAnimationService.apply(value)
             }
         }
     }
 
-    Component.onCompleted: if (!SettingsIndex.scanning) HyprAnimationService.check()
+    Component.onCompleted: if (!SettingsIndex.scanning) HyprAnimationService.refresh()
 }

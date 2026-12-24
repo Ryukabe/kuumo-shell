@@ -10,7 +10,7 @@ import "state"
 
 ShellRoot {
     IpcRouter {}
-    Component.onCompleted: HyprAnimationService.start()
+    Component.onCompleted: HyprDecorationService.start()
 
     PanelWindow {
         id: win

@@ -191,6 +191,16 @@ Item {
         animated: !ShellState.motionReduced
     }
 
+    // Only the shell bounces. Content pinned to the island's left or right edge would be
+    // carried along by the overshoot, so this takes it back out: half of the width past
+    // the target (or short of it, when shrinking). It is 0 until the edge gets there.
+    readonly property real targetW: cur.w
+    property bool growingW: false
+    onTargetWChanged: growingW = targetW > sw.value
+    readonly property real overW: (growingW
+        ? Math.max(0, sw.value - targetW)
+        : Math.min(0, sw.value - targetW)) / 2
+
     // Start at rest, not mid-spring, once all targets are known
     Component.onCompleted: {
         sw.snap(); sh.snap(); sx.snap(); sy.snap(); ss.snap()
@@ -342,7 +352,7 @@ Item {
 
         // Hover highlight behind the clock: shows that it can be tapped
         Rectangle {
-            x: root.tapRect.x
+            x: root.tapRect.x + root.overW
             y: root.tapRect.y
             width: root.tapRect.width
             height: root.tapRect.height
@@ -361,7 +371,7 @@ Item {
         ClockText {
             id: clock
             weight: Font.Bold
-            x: sx.value
+            x: sx.value + root.overW
             y: sy.value
             text: SystemState.timeText
             pixelSize: root.fullClockSize
@@ -381,7 +391,7 @@ Item {
 
         Text {
             id: dateText
-            x: sx.value
+            x: sx.value + root.overW
             y: sy.value + clock.implicitHeight * clock.scale + root.layouts.extended.dateGap
             text: SystemState.dateText
             color: Theme.fgMuted
@@ -401,7 +411,7 @@ Item {
         // Not on the control center's other pages, where the clock is hidden.
         MouseArea {
             id: tapArea
-            x: root.tapRect.x
+            x: root.tapRect.x + root.overW
             y: root.tapRect.y
             width: root.tapRect.width
             height: root.tapRect.height
@@ -421,7 +431,7 @@ Item {
             layout: root.layouts.extended
             reveal: root.reveal
             anchors.right: parent.right
-            anchors.rightMargin: root.layouts.extended.padX
+            anchors.rightMargin: root.layouts.extended.padX + root.overW
             y: root.rightColY
         }
 
@@ -430,7 +440,7 @@ Item {
             layout: root.layouts.extended
             reveal: root.reveal
             anchors.right: parent.right
-            anchors.rightMargin: root.layouts.extended.padX
+            anchors.rightMargin: root.layouts.extended.padX + root.overW
             y: root.rightColY + media.height + root.layouts.extended.dotsGap
         }
 

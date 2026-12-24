@@ -59,6 +59,9 @@ Singleton {
         { id: "animations", group: "looks", title: "Animations", icon: "animation", file: "AnimationSettings.qml",
           keywords: "motion speed bounce spring fade slow fast smooth" },
 
+        { id: "windows", group: "looks", title: "Windows", icon: "select_window", file: "WindowsSettings.qml",
+          keywords: "hyprland gaps border rounding opacity dim shadow blur" },
+
         { id: "about", group: "system", title: "About", icon: "info", file: "AboutSettings.qml",
           keywords: "version credits license help info" }
     ]

@@ -106,11 +106,7 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(ipc .. "osd brightnessDown"), {
 
 ### Window animations
 
-For the cards in Settings, Animations, add this line **after** your own animation settings:
-
-```lua
-pcall(dofile, os.getenv("HOME") .. "/.config/quickshell/state/hypr-animation.lua")
-```
+The cards in Settings, Animations list the presets in `~/.config/hypr/modules/animations/`. Picking one rewrites the `require("modules.animations.<name>")` line in `modules/animations.lua` and reloads Hyprland.
 
 ### Layer rules
 

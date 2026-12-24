@@ -45,7 +45,7 @@ Item {
         id: track
         anchors.fill: parent
         radius: height / 2
-        color: root.checked ? Theme.fg : Theme.elevatedBg
+        color: root.checked ? Theme.accent : Theme.elevatedBg
         Behavior on color { ColorAnimation { duration: root.colorDuration; easing.type: Easing.OutCubic } }
     }
 
