@@ -65,21 +65,4 @@ SettingsPage {
             }
         }
     }
-
-    SettingsCard {
-        title: "Text"
-
-        SettingsRow {
-            settingId: "appearance-typewriter"
-            configKey: "typewriter"
-            title: "Text effects"
-            description: "Typing, backspace and iris effects. Off shows the final text at once."
-            keywords: "typewriter animation typing"
-
-            MoonToggle {
-                checked: Root.Config.typewriter
-                onToggled: value => SettingsState.set("typewriter", value)
-            }
-        }
-    }
 }

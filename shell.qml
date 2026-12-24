@@ -3,12 +3,14 @@ import Quickshell
 import Quickshell.Wayland
 import "." as Root
 import "core"
+import "modules/hyprland"
 import "modules/island"
 import "modules/settings"
 import "state"
 
 ShellRoot {
     IpcRouter {}
+    Component.onCompleted: HyprAnimationService.start()
 
     PanelWindow {
         id: win

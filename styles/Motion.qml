@@ -13,6 +13,24 @@ Singleton {
     // How much the island overshoots when it morphs: 0 is none, 1 is a lot
     readonly property real bounce: Math.max(0, Math.min(1, Root.Config.islandBounce))
 
+    // The preset cards in Settings, Animations. Balanced is the Config.qml defaults.
+    readonly property var presets: [
+        { value: "calm", label: "Calm", detail: "Slower, softer",
+          set: { animationSpeed: 0.75, islandBounce: 0.2, osdBounce: 0.5, switcherBounce: 0.25 } },
+        { value: "balanced", label: "Balanced", detail: "The default feel",
+          set: { animationSpeed: 1.0, islandBounce: 0.5, osdBounce: 1.0, switcherBounce: 0.5 } },
+        { value: "lively", label: "Lively", detail: "More bounce",
+          set: { animationSpeed: 1.1, islandBounce: 0.8, osdBounce: 1.0, switcherBounce: 0.75 } },
+        { value: "snappy", label: "Snappy", detail: "Fast and tight",
+          set: { animationSpeed: 1.5, islandBounce: 0.25, osdBounce: 0.6, switcherBounce: 0.3 } }
+    ]
+    // The preset whose values all match the current settings, or ""
+    readonly property string activePreset: {
+        const hit = root.presets.find(p =>
+            Object.keys(p.set).every(k => Math.abs(Root.Config[k] - p.set[k]) < 0.001))
+        return hit ? hit.value : ""
+    }
+
     // A duration in milliseconds, shortened or stretched by the speed
     function ms(value) { return ShellState.motionReduced ? 1 : Math.max(1, Math.round(value / root.speed)) }
     // A spring: response in seconds (shortened or stretched by the speed), damping 1 = no bounce
@@ -20,9 +38,8 @@ Singleton {
 
     // Springs
     // Damping runs from 1.0 (no bounce) down to 0.6 (a lot); the original 0.8 is a bounce of 0.5
-    // Keep the island's overshoot restrained: even at maximum user bounce,
-    // damping stays high enough to avoid repeated visible oscillations.
-    readonly property var morph: root.spring(0.46, 1.0 - 0.12 * root.bounce)
+    // At the default bounce (0.5) damping is 0.8: one small overshoot, no wobble.
+    readonly property var morph: root.spring(0.46, 1.0 - 0.4 * root.bounce)
     readonly property var digit: root.spring(0.5, 0.8)
 
     // The clock's own path: no overshoot, so it isn't dragged by the island edge's bounce

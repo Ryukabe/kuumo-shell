@@ -1,4 +1,5 @@
 state/*.json
+state/hypr-animation.lua
 styles/wallpapers/*
 !styles/wallpapers/.gitkeep
 !styles/wallpapers/FILE-FOR-KUUMODARK.png

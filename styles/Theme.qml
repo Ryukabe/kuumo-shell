@@ -112,4 +112,6 @@ Singleton {
     // ── Text fields ──
     // Width of the blinking cursor
     readonly property int caretWidth: 1
+    // Space between the dots of a password field (px)
+    readonly property int passwordDotGap: 3
 }

@@ -46,19 +46,6 @@ SettingsPage {
         }
 
         SettingsRow {
-            settingId: "control-kdeconnect-waves"
-            configKey: "kdeConnectWaves"
-            title: "Signal waves"
-            description: "Rings ripple out of the phone icon when you ping the phone, find it, send the clipboard or send files."
-            keywords: "phone ping animation ripple"
-
-            MoonToggle {
-                checked: Root.Config.kdeConnectWaves
-                onToggled: value => SettingsState.set("kdeConnectWaves", value)
-            }
-        }
-
-        SettingsRow {
             settingId: "control-kdeconnect-drop"
             configKey: "kdeConnectDrop"
             title: "Send dropped files"

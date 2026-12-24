@@ -37,6 +37,11 @@ Singleton {
     readonly property int rowH: 56
     readonly property int rowPadX: 16
     readonly property int rowPadY: 12
+    // Preset cards
+    readonly property int presetMinW: 130
+    readonly property int presetH: 76
+    readonly property int presetGap: 8
+    readonly property int presetPad: 10
     // The space between a card's small title and its panel
     readonly property int cardTitleGap: 8
     // A row pointed at by search: how long it stays lit and how long it takes to fade

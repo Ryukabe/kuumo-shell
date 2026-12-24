@@ -32,6 +32,7 @@ Singleton {
         "glow",
         "wallpaperTransitionFps", "switcherPreviewDelayMs",
         "animationSpeed", "islandBounce", "reduceMotion", "clockRoll", "osdBounce", "switcherBounce", "scrollStep", "scrollBounce",
+        "hyprAnimation",
         "launcherCalculator", "launcherSuggestions", "launcherMaxRows", "launcherBackspaceLeavesCommands",
         "launcherSourceApps", "launcherSourceCommands", "launcherSourceSettings", "launcherSourceFiles",
         "launcherSourceWeb", "launcherHeaders", "launcherGroupMax", "launcherFilesHidden",

@@ -26,7 +26,7 @@ Singleton {
         { id: "island-workspaces", parent: "island", title: "Workspaces", icon: "grid_view", file: "IslandWorkspacesSettings.qml",
           subtitle: "How many workspace dots show", keywords: "dots workspace" },
         { id: "island-music", parent: "island", title: "Music player", icon: "music_note", file: "IslandMusicSettings.qml",
-          subtitle: "Scrolling, divider glow and track animation", keywords: "media song track" },
+          subtitle: "Which way scrolling skips tracks", keywords: "media song track" },
 
         { id: "control-center", group: "shell", title: "Control Center", icon: "tune", file: "ControlCenterSettings.qml",
           keywords: "volume brightness tiles sliders keys" },

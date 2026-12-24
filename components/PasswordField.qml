@@ -8,8 +8,8 @@ import "../state"
 // after another (each dot shrinks as its character grows in) and back into dots at once. The hint
 // types itself out (BackspaceText). Underneath is a normal TextInput that keeps the keyboard, the
 // cursor and the selection; its own glyphs are made clear and the cells above are drawn on a grid
-// as wide as the field's own bullet (the font is monospaced), so a new dot always lands in the
-// right place. A password with letters outside Latin (Bengali, ...) is revealed with the field's
+// as wide as the field's own bullet plus its letter spacing (the font is monospaced), so a new dot
+// always lands in the right place. A password with letters outside Latin (Bengali, ...) is revealed with the field's
 // own text, without the turn animation.
 FocusScope {
     id: root
@@ -23,6 +23,7 @@ FocusScope {
     property font font
     font.family: Theme.fontMono
     font.pixelSize: Theme.fontSizeSm
+    font.letterSpacing: Theme.passwordDotGap
 
     property alias text: field.text
 
@@ -54,7 +55,10 @@ FocusScope {
         height: parent.height
         focus: true
         verticalAlignment: TextInput.AlignVCenter
-        font: root.font
+        // Letter spacing would pull joined scripts apart, so the plain reveal has none
+        font: root.plainReveal
+            ? Qt.font({ family: root.font.family, pixelSize: root.font.pixelSize })
+            : root.font
         echoMode: root.plainReveal ? TextInput.Normal : TextInput.Password
         clip: true
         selectByMouse: true

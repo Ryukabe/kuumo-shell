@@ -25,6 +25,8 @@ Item {
     property string configKey: ""
     // False keeps the row out of the launcher (for a slider whose range depends on another setting)
     property bool inLauncher: true
+    // True puts the control under the text, across the whole row
+    property bool stacked: false
 
     default property alias control: slot.data
 
@@ -77,7 +79,9 @@ Item {
     }
 
     width: parent ? parent.width : 0
-    height: Math.max(SettingsLayout.rowH, texts.implicitHeight + 2 * SettingsLayout.rowPadY)
+    height: root.stacked
+        ? slot.y + slot.height + SettingsLayout.rowPadY
+        : Math.max(SettingsLayout.rowH, texts.implicitHeight + 2 * SettingsLayout.rowPadY)
 
     // The page may open already pointing at this row, or the row may be pointed at later
     onHighlightedChanged: if (highlighted) flash.restart()
@@ -143,8 +147,8 @@ Item {
     Column {
         id: texts
         x: SettingsLayout.rowPadX + (root.icon !== "" ? iconText.width + SettingsLayout.iconGap : 0)
-        width: slot.x - SettingsLayout.iconGap - x
-        anchors.verticalCenter: parent.verticalCenter
+        width: (root.stacked ? root.width - SettingsLayout.rowPadX : slot.x - SettingsLayout.iconGap) - x
+        y: root.stacked ? SettingsLayout.rowPadY : (root.height - height) / 2
 
         Text {
             width: parent.width
@@ -166,13 +170,12 @@ Item {
         }
     }
 
-    // The control, on the right
+    // The control, on the right (or under the text when stacked)
     Item {
         id: slot
-        anchors.right: parent.right
-        anchors.rightMargin: SettingsLayout.rowPadX
-        anchors.verticalCenter: parent.verticalCenter
-        width: childrenRect.width
+        x: root.stacked ? SettingsLayout.rowPadX : root.width - width - SettingsLayout.rowPadX
+        y: root.stacked ? texts.y + texts.height + SettingsLayout.rowPadY : (root.height - height) / 2
+        width: root.stacked ? Math.max(0, root.width - 2 * SettingsLayout.rowPadX) : childrenRect.width
         height: childrenRect.height
     }
 }

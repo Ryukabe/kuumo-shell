@@ -1,8 +1,11 @@
+import QtQuick
 import ".."
 import "../../../components"
+import "../../../styles"
+import "../../hyprland"
 import "../../.." as Root
 
-// The Animations page: reduced motion, how fast things move, and how much they bounce.
+// The Animations page: reduced motion, speed, bounce, and every switch for an animation.
 SettingsPage {
     SettingsCard {
         title: "Motion"
@@ -30,6 +33,29 @@ SettingsPage {
                 settingKey: "animationSpeed"
                 iconName: "speed"
                 from: 0.25; to: 2; stepSize: 0.05; unit: "x"
+            }
+        }
+    }
+
+    SettingsCard {
+        title: "Feel"
+
+        SettingsRow {
+            settingId: "animations-preset"
+            title: "Motion preset"
+            description: "Sets the speed and the three bounce sliders together."
+            keywords: "calm balanced lively snappy style feel"
+            stacked: true
+
+            PresetCards {
+                options: Motion.presets
+                value: Motion.activePreset
+                enabled: !Root.Config.reduceMotion
+                opacity: enabled ? 1 : 0.5
+                onPicked: value => {
+                    const preset = Motion.presets.find(p => p.value === value)
+                    for (const key in preset.set) SettingsState.set(key, preset.set[key])
+                }
             }
         }
     }
@@ -95,6 +121,97 @@ SettingsPage {
     }
 
     SettingsCard {
+        title: "Text"
+
+        SettingsRow {
+            settingId: "appearance-typewriter"
+            configKey: "typewriter"
+            title: "Text effects"
+            description: "Typing, backspace and iris effects. Off shows the final text at once."
+            keywords: "typewriter animation typing"
+
+            MoonToggle {
+                checked: Root.Config.typewriter
+                onToggled: value => SettingsState.set("typewriter", value)
+            }
+        }
+    }
+
+    SettingsCard {
+        title: "Music player"
+
+        SettingsRow {
+            settingId: "island-media-breathe"
+            configKey: "mediaDividerBreathes"
+            title: "Breathing divider"
+            description: "The glow on the divider slowly breathes."
+
+            MoonToggle {
+                checked: Root.Config.mediaDividerBreathes
+                onToggled: value => SettingsState.set("mediaDividerBreathes", value)
+            }
+        }
+
+        SettingsRow {
+            settingId: "island-media-surge"
+            configKey: "mediaDividerSurges"
+            title: "Divider surge on track change"
+            description: "The divider glow surges when the track changes."
+
+            MoonToggle {
+                checked: Root.Config.mediaDividerSurges
+                onToggled: value => SettingsState.set("mediaDividerSurges", value)
+            }
+        }
+
+        SettingsRow {
+            settingId: "island-media-track-animation"
+            configKey: "mediaTrackAnimation"
+            title: "Track change animation"
+            description: "The title and artist slide and the album art dips when the track changes."
+
+            MoonToggle {
+                checked: Root.Config.mediaTrackAnimation
+                onToggled: value => SettingsState.set("mediaTrackAnimation", value)
+            }
+        }
+    }
+
+    SettingsCard {
+        title: "KDE Connect"
+
+        SettingsRow {
+            settingId: "control-kdeconnect-waves"
+            configKey: "kdeConnectWaves"
+            title: "Signal waves"
+            description: "Rings ripple out of the phone icon when you ping the phone, find it, send the clipboard or send files."
+            keywords: "phone ping animation ripple"
+
+            MoonToggle {
+                checked: Root.Config.kdeConnectWaves
+                onToggled: value => SettingsState.set("kdeConnectWaves", value)
+            }
+        }
+    }
+
+    SettingsCard {
+        title: "Polkit prompt"
+
+        SettingsRow {
+            settingId: "animations-polkit-shake"
+            configKey: "polkitShake"
+            title: "Shake on wrong password"
+            description: "The password field shakes after a wrong password."
+            keywords: "polkit authentication error animation"
+
+            MoonToggle {
+                checked: Root.Config.polkitShake
+                onToggled: value => SettingsState.set("polkitShake", value)
+            }
+        }
+    }
+
+    SettingsCard {
         title: "Scrolling"
 
         SettingsRow {
@@ -123,4 +240,28 @@ SettingsPage {
             }
         }
     }
+
+    SettingsCard {
+        title: "Hyprland windows"
+
+        SettingsRow {
+            settingId: "animations-hyprland"
+            configKey: "hyprAnimation"
+            title: "Window animations"
+            description: HyprAnimationService.missingHook
+                ? "Not connected yet: add the kuumo line to your Hyprland config (README, Window animations)."
+                : "How windows and workspaces move. Reloads Hyprland."
+            keywords: "hyprland workspace popin slide apple"
+            stacked: true
+
+            PresetCards {
+                columns: 3
+                options: HyprAnimationService.presets
+                value: Root.Config.hyprAnimation
+                onPicked: value => SettingsState.set("hyprAnimation", value)
+            }
+        }
+    }
+
+    Component.onCompleted: if (!SettingsIndex.scanning) HyprAnimationService.check()
 }

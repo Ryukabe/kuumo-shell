@@ -165,6 +165,8 @@ Singleton {
     property real islandBounce: 0.5
     // Turns animations off: springs jump to their target and fades are instant
     property bool reduceMotion: false
+    // Hyprland window animation preset (hypr/animations); "" keeps your own
+    property string hyprAnimation: ""
     // The clock's digits roll when the time changes; off changes them at once
     property bool clockRoll: true
     // How much the volume/brightness bar overshoots: 0 is none, 1 is the original feel

@@ -104,6 +104,14 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(ipc .. "osd brightnessDown"), {
 
 `qs ipc call` talks to the default Quickshell instance. If you start the shell with `-p /path/to/kuumo-shell`, add the same `-p` to every call.
 
+### Window animations
+
+For the cards in Settings, Animations, add this line **after** your own animation settings:
+
+```lua
+pcall(dofile, os.getenv("HOME") .. "/.config/quickshell/state/hypr-animation.lua")
+```
+
 ### Layer rules
 
 Hyprland's own layer animations run on top of the island's and cause glitches, so turn them off for the shell:
