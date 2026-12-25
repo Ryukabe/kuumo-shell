@@ -48,6 +48,9 @@ Singleton {
         { id: "display", group: "devices", title: "Display", icon: "brightness_6", file: "DisplaySettings.qml",
           keywords: "screen" },
 
+        { id: "keybinds", group: "devices", title: "Keybinds", icon: "keyboard", file: "KeybindsSettings.qml",
+          keywords: "shortcut hotkey keyboard bind" },
+
         { id: "appearance", group: "looks", title: "Appearance", icon: "palette", file: "AppearanceSettings.qml",
           keywords: "theme colors color dark moon glow" },
         { id: "appearance-custom", parent: "appearance", title: "Custom theme", icon: "format_paint", file: "CustomThemeSettings.qml",

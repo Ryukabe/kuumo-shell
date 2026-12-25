@@ -1,2 +1,3 @@
 singleton HyprDecorationService HyprDecorationService.qml
+singleton HyprKeybindService HyprKeybindService.qml
 singleton HyprAnimationService HyprAnimationService.qml

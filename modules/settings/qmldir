@@ -21,3 +21,4 @@ SettingsReveal SettingsReveal.qml
 SettingsDropdown SettingsDropdown.qml
 SettingsTrackSlider SettingsTrackSlider.qml
 SettingsLink SettingsLink.qml
+KeyCapture KeyCapture.qml
